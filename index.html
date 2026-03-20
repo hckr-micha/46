@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>46 Months of love</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #fdf6ec;
+    --warm: #f5dfc0;
+    --blush: #e8a87c;
+    --rust: #c0623a;
+    --deep: #3a1f10;
+    --gold: #d4a054;
+  }
+
+  body {
+    background: var(--cream);
+    color: var(--deep);
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* Soft noise texture overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .page {
+    position: relative;
+    z-index: 1;
+    display: none;
+    min-height: 100vh;
+    padding: 40px 24px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  .page.active { display: flex; }
+
+  /* ---- PAGE 1: ENVELOPE ---- */
+  #p1 { background: var(--cream); }
+
+  .envelope-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+    animation: fadeUp 1s ease both;
+  }
+
+  .date-label {
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--blush);
+  }
+
+  .envelope {
+    position: relative;
+    width: 220px;
+    height: 150px;
+    cursor: pointer;
+    filter: drop-shadow(0 8px 24px rgba(192,98,58,0.18));
+    transition: transform 0.3s ease, filter 0.3s ease;
+  }
+  .envelope:hover {
+    transform: translateY(-6px) scale(1.03);
+    filter: drop-shadow(0 16px 32px rgba(192,98,58,0.28));
+  }
+
+  .env-body {
+    position: absolute;
+    inset: 0;
+    background: var(--warm);
+    border-radius: 4px 4px 6px 6px;
+    border: 1.5px solid var(--blush);
+  }
+
+  .env-flap {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 80px;
+    background: var(--blush);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    border-radius: 4px 4px 0 0;
+    transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transform-origin: top center;
+  }
+  .envelope:hover .env-flap {
+    transform: rotateX(-160deg);
+  }
+
+  .env-left {
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 50%; height: 80px;
+    background: #ecd3b0;
+    clip-path: polygon(0 100%, 100% 0, 0 0);
+  }
+  .env-right {
+    position: absolute;
+    bottom: 0; right: 0;
+    width: 50%; height: 80px;
+    background: #e4cab0;
+    clip-path: polygon(0 0, 100% 0, 100% 100%);
+  }
+  .env-bottom {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 80px;
+    background: var(--warm);
+    clip-path: polygon(0 100%, 50% 0, 100% 100%);
+    border-top: none;
+  }
+
+  .env-heart {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -30%);
+    font-size: 1.6rem;
+    z-index: 2;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  .tap-hint {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0.7;
+    animation: blink 2s ease-in-out infinite;
+  }
+
+  /* ---- PAGE 2: MEMORY ---- */
+  #p2 {
+    background: linear-gradient(160deg, #3a1021 0%, #6b3320 60%, #3a1f10 100%);
+    color: var(--cream);
+  }
+
+  .memory-wrap {
+    max-width: 420px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    align-items: center;
+  }
+
+  .chapter {
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--blush);
+    opacity: 0.8;
+    animation: fadeUp 0.8s ease both 0.1s;
+  }
+
+  .memory-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 6vw, 2.6rem);
+    line-height: 1.2;
+    color: var(--warm);
+    animation: fadeUp 0.8s ease both 0.25s;
+  }
+
+  .memory-divider {
+    width: 60px;
+    height: 1.5px;
+    background: var(--gold);
+    animation: grow 0.8s ease both 0.4s;
+    transform-origin: left;
+  }
+
+  .memory-text {
+    font-size: 1rem;
+    line-height: 1.85;
+    color: #e8d5c0;
+    font-weight: 300;
+    animation: fadeUp 0.8s ease both 0.5s;
+  }
+
+  .memory-text em {
+    color: var(--blush);
+    font-style: italic;
+    font-family: 'Playfair Display', serif;
+  }
+
+  .stars {
+    font-size: 1.1rem;
+    letter-spacing: 0.4em;
+    opacity: 0.6;
+    animation: fadeUp 0.8s ease both 0.65s;
+  }
+
+  .next-btn {
+    margin-top: 8px;
+    background: transparent;
+    border: 1.5px solid var(--blush);
+    color: var(--warm);
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    font-size: 0.75rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    padding: 12px 32px;
+    border-radius: 40px;
+    cursor: pointer;
+    transition: background 0.3s, color 0.3s;
+    animation: fadeUp 0.8s ease both 0.8s;
+  }
+  .next-btn:hover {
+    background: var(--blush);
+    color: var(--deep);
+  }
+
+  /* ---- PAGE 3: MAIN MESSAGE ---- */
+  #p3 {
+    background: var(--cream);
+  }
+
+  .msg-wrap {
+    max-width: 440px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    align-items: center;
+  }
+
+  .months-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--warm);
+    border: 1.5px solid var(--blush);
+    border-radius: 40px;
+    padding: 8px 22px;
+    animation: fadeUp 0.8s ease both 0.1s;
+  }
+  .months-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--rust);
+    line-height: 1;
+  }
+  .months-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--blush);
+  }
+
+  .main-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 7vw, 3rem);
+    color: var(--deep);
+    line-height: 1.15;
+    animation: fadeUp 0.8s ease both 0.25s;
+  }
+  .main-heading span {
+    color: var(--rust);
+    font-style: italic;
+  }
+
+  .main-text {
+    font-size: 0.97rem;
+    line-height: 1.9;
+    color: #5a3820;
+    animation: fadeUp 0.8s ease both 0.4s;
+  }
+
+  .sig {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--rust);
+    opacity: 0.85;
+    animation: fadeUp 0.8s ease both 0.55s;
+  }
+
+  /* floating hearts */
+  .hearts-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 10;
+    overflow: hidden;
+  }
+  .fheart {
+    position: absolute;
+    bottom: -40px;
+    font-size: 1.2rem;
+    opacity: 0;
+    animation: floatHeart linear forwards;
+  }
+
+  /* ---- ANIMATIONS ---- */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(22px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulse {
+    0%, 100% { transform: translate(-50%, -30%) scale(1); }
+    50%       { transform: translate(-50%, -30%) scale(1.18); }
+  }
+  @keyframes blink {
+    0%, 100% { opacity: 0.7; }
+    50%       { opacity: 0.3; }
+  }
+  @keyframes grow {
+    from { transform: scaleX(0); }
+    to   { transform: scaleX(1); }
+  }
+  @keyframes floatHeart {
+    0%   { opacity: 0; transform: translateY(0) scale(0.8); }
+    10%  { opacity: 0.8; }
+    90%  { opacity: 0.5; }
+    100% { opacity: 0; transform: translateY(-110vh) scale(1.2) rotate(20deg); }
+  }
+</style>
+</head>
+<body>
+
+<!-- Floating hearts container -->
+<div class="hearts-container" id="heartsContainer"></div>
+
+<!-- PAGE 1: Envelope -->
+<div class="page active" id="p1">
+  <div class="envelope-wrap">
+    <div class="date-label">Happy 46 months together, my love</div>
+    <div class="envelope" id="envBtn" title="Open">
+      <div class="env-body"></div>
+      <div class="env-left"></div>
+      <div class="env-right"></div>
+      <div class="env-bottom"></div>
+      <div class="env-flap"></div>
+      <div class="env-heart">🧡</div>
+    </div>
+    <div class="tap-hint">tap to open</div>
+  </div>
+</div>
+
+<!-- PAGE 2: Memory -->
+<div class="page" id="p2">
+  <div class="memory-wrap">
+    <div class="chapter">A memory I'll never forget</div>
+    <div class="memory-title">The Night I Missed the Bus</div>
+    <div class="memory-divider"></div>
+    <div class="memory-text">
+      I snuck out just to see you — and fate laughed at me.<br/>
+      The bus left without me, and I was stranded, clueless,<br/>
+      watching jeepneys pass.<br/><br/>
+      But you didn't go. <em>You stayed.</em><br/>
+      No fuss, no complaint — just you, beside me, waiting until I found my way home.
+    </div>
+    <div class="stars">✦ ✦ ✦</div>
+    <button class="next-btn" onclick="goTo('p3')">keep reading →</button>
+  </div>
+</div>
+
+<!-- PAGE 3: Main message -->
+<div class="page" id="p3">
+  <div class="msg-wrap">
+    <div class="months-badge">
+      <div class="months-num">46</div>
+      <div class="months-label">months with you</div>
+    </div>
+    <div class="main-heading">Ashley,<br/>you are my <span>home.</span></div>
+    <div class="main-text">
+      That night might have been one of the scarriest things I've experienced in life, but I'm glad I had you by my side. 
+      And just like how you never left me alone that night, until now, even in my darkest days, you still choose to be with me. And I'll forever be grateful for that.<br/><br/>
+      3 years. 46 months.1400 days.<br> If that ever happens again, I would gladly miss the bus again just to make every moment with you worthwhile.<br>I love you. Always, my love. 
+
+    </div>
+    <div class="sig">— love, michaela</div>
+  </div>
+</div>
+
+<script>
+  function goTo(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    window.scrollTo(0, 0);
+    if (id === 'p3') startHearts();
+  }
+
+  document.getElementById('envBtn').addEventListener('click', () => {
+    setTimeout(() => goTo('p2'), 400);
+  });
+
+  function startHearts() {
+    const emojis = ['🧡','💛','✨','🌸','💫'];
+    const container = document.getElementById('heartsContainer');
+    let count = 0;
+    const interval = setInterval(() => {
+      const h = document.createElement('div');
+      h.className = 'fheart';
+      h.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      h.style.left = Math.random() * 100 + 'vw';
+      const dur = 3.5 + Math.random() * 3;
+      h.style.animationDuration = dur + 's';
+      h.style.fontSize = (0.8 + Math.random() * 1.2) + 'rem';
+      container.appendChild(h);
+      setTimeout(() => h.remove(), dur * 1000);
+      count++;
+      if (count > 40) clearInterval(interval);
+    }, 180);
+  }
+</script>
+</body>
+</html>
